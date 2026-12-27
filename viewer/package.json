@@ -1,0 +1,16 @@
+{
+  "name": "rqyz-offline-viewer",
+  "private": true,
+  "description": "任丘一中南校区离线三维浏览器",
+  "scripts": {
+    "build": "node build.cjs",
+    "model": "node build.cjs --glb-only"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "three": "0.187.0",
+    "esbuild": "0.25.12"
+  }
+}

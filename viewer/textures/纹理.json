@@ -1,0 +1,98 @@
+{
+  "format": 2,
+  "materials": {
+    "asphalt": {
+      "base": "asphalt_04",
+      "res": 1536,
+      "mean": [
+        0.24153,
+        0.22565,
+        0.21345
+      ]
+    },
+    "cement": {
+      "base": "concrete_floor_worn_001",
+      "res": 1280,
+      "mean": [
+        0.09293,
+        0.0951,
+        0.08908
+      ]
+    },
+    "paver": {
+      "base": "concrete_pavement",
+      "res": 1024,
+      "mean": [
+        0.21602,
+        0.17812,
+        0.13633
+      ]
+    },
+    "track": {
+      "base": "rubberized_track",
+      "res": 1024,
+      "mean": [
+        0.17491,
+        0.04693,
+        0.03648
+      ]
+    },
+    "loam": {
+      "base": "forest_ground_06",
+      "res": 1536,
+      "mean": [
+        0.10409,
+        0.0592,
+        0.02902
+      ]
+    },
+    "grass": {
+      "base": "grass_ground",
+      "res": 1024,
+      "mean": [
+        0.15847,
+        0.11905,
+        0.04914
+      ]
+    },
+    "bark": {
+      "base": "bark_brown_02",
+      "res": 1024,
+      "mean": [
+        0.12918,
+        0.10627,
+        0.06421
+      ]
+    },
+    "lime": {
+      "base": "white_plaster_02",
+      "res": 768,
+      "mean": [
+        0.27126,
+        0.24561,
+        0.19807
+      ]
+    },
+    "stone": {
+      "base": "granite_tile_03",
+      "res": 1152,
+      "mean": [
+        0.13275,
+        0.10727,
+        0.08704
+      ]
+    }
+  },
+  "skies": {
+    "sky-day": {
+      "base": "kloofendal_48d_partly_cloudy_puresky",
+      "az": 34.1,
+      "alt": 47.99
+    },
+    "sky-late": {
+      "base": "qwantani_late_afternoon_puresky",
+      "az": 36.04,
+      "alt": 19.16
+    }
+  }
+}

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#162d29">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src data: blob:; worker-src blob:">
+<title>任丘一中 · 南校区｜三维浏览</title>
+<style>
+:root{color-scheme:dark;--line:rgba(248,248,226,.18);--accent:#e1edbb;--glass:rgba(16,34,32,.9);--sub:#c2d0c8;--x:clamp(14px,2.15vw,36px);--top:max(var(--x),env(safe-area-inset-top));--bottom:max(var(--x),env(safe-area-inset-bottom))}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:14px/1.5 system-ui,"Microsoft YaHei UI","PingFang SC",sans-serif;overflow:hidden;background:#1f3834;color:#fbfbf4;user-select:none}
+body>canvas{display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:0}
+body.walk>canvas{cursor:grab}body.walk>canvas:active{cursor:grabbing}
+button,select,input{font:inherit;color:inherit;accent-color:var(--accent);cursor:pointer}
+button{border:0;background:transparent;border-radius:9px;padding:0 13px;min-height:38px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;gap:7px;transition:background .14s,color .14s}
+button:hover{background:#ffffff1b}button[aria-pressed=true],button[aria-expanded=true]{color:#193329;background:var(--accent)}
+:focus-visible{outline:2px solid #ffc576;outline-offset:2px}
+svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:15px;box-shadow:0 5px 20px #001c2326;backdrop-filter:blur(14px)}
+.row{display:flex;align-items:center;gap:3px}
+header{position:fixed;top:var(--top);left:var(--x);right:var(--x);display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none}
+header>*{pointer-events:auto}
+.brand{color:inherit;text-decoration:none;display:flex;align-items:center;gap:13px;padding:10px 18px 10px 15px}
+.brand svg{width:36px;height:36px;color:var(--accent);stroke-width:1.5}
+h1,h2,p{margin:0}h1{font-size:17px;letter-spacing:.055em;font-weight:600}h2{font-size:15px;font-weight:600}
+#here{font-size:12px;color:var(--sub);letter-spacing:.08em}
+#tools,nav{padding:6px}
+.divider{width:1px;height:22px;background:var(--line);margin:0 3px}
+.icon{width:38px;padding:0}.panel{position:fixed;padding:15px 18px;z-index:3;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+#options{right:var(--x);top:calc(var(--top) + 63px);width:min(292px,calc(100vw - 2 * var(--x)));max-height:calc(100dvh - var(--top) - var(--bottom) - 136px)}
+.panel .row{justify-content:space-between}
+.panel .icon{min-height:29px;width:29px}
+.panel label{display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:10px}
+output,.note{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
+input[type=range]{display:block;width:100%;margin:6px 0 0}
+input[type=checkbox]{width:17px;height:17px;margin:0}
+select{border:1px solid var(--line);padding:4px 6px;border-radius:6px;background:#253d37}
+.rule{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+#help{line-height:1.9}
+#locations{left:50%;bottom:calc(var(--bottom) + 65px);transform:translateX(-50%);width:min(620px,calc(100vw - 2 * var(--x)));max-height:calc(100dvh - var(--top) - var(--bottom) - 152px)}
+#list>section{margin-top:11px;padding-top:9px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+#list h3{grid-column:1/-1;color:var(--sub);font-size:12px;letter-spacing:.1em;margin:0 0 4px;font-weight:500}
+#list button{min-height:36px;padding:0 4px;font-size:13px;background-color:#ffffff09}
+#list button:hover{background:#ffffff21}#list button[aria-pressed=true]{background:var(--accent)}
+nav{position:fixed;bottom:var(--bottom);left:50%;transform:translateX(-50%);max-width:calc(100% - var(--x)*2)}
+#tip{position:fixed;bottom:calc(var(--bottom) + 63px);left:50%;transform:translateX(-50%);border-radius:50px;padding:7px 14px;font-size:12px;white-space:nowrap;text-align:center;pointer-events:none;transition:opacity .35s}
+#tip.fade{opacity:0}
+#restore{position:fixed;bottom:var(--bottom);right:var(--x);opacity:.65}
+#restore:hover{opacity:1}
+#joystick{position:fixed;left:var(--x);bottom:calc(var(--bottom) + 82px);width:112px;height:112px;border-radius:50%;background:rgba(12,25,24,.47);display:grid;place-items:center;touch-action:none;border:1px solid #ffffff85}
+#joystick b{display:block;width:43px;height:43px;border-radius:50%;background:var(--accent);box-shadow:0 3px 9px #18232166;pointer-events:none}
+#joystick svg{position:absolute;width:87%;height:87%;stroke-width:.55}
+#load{position:fixed;inset:0;z-index:8;background:radial-gradient(ellipse at 30% 12%,#395048,#132a28 75%);display:grid;place-items:center}
+#load>div{width:min(340px,82vw);text-align:center}
+#load svg{width:62px;height:62px;color:var(--accent);stroke-width:1.32}
+#load h2{margin:16px 0 20px;font-size:23px;font-weight:500;letter-spacing:.09em}
+#load progress{height:5px;width:100%;display:block;margin-bottom:15px;accent-color:var(--accent)}
+#msg{color:var(--sub);font-size:13px}
+#retry{margin-top:12px;border:1px solid var(--line)}
+@media(max-width:810px){
+ .brand{padding:8px 12px;gap:9px}.brand svg{width:27px;height:27px}h1{font-size:15px}
+ button{padding-inline:10px}#times button{gap:4px}.row{gap:2px}#tools,nav{padding:5px}
+ #list>section{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:680px){
+ .brand svg,#times svg,#hide,.wide{display:none}.brand{padding:7px 11px}#here{font-size:11px}
+ #tools,nav{font-size:13px}.divider{margin-inline:1px}button{padding:0 9px}
+ #walk{width:38px;padding:0}nav #quick button{padding-inline:8px}
+ #tip{max-width:94vw;white-space:normal;width:max-content}
+ #locations{padding:12px;max-height:calc(100dvh - 186px)}
+ #list>section{grid-template-columns:repeat(3,1fr)}#list button{font-size:13px}
+}
+@media(max-width:540px){
+ #tools{position:absolute;right:0;top:0}#times{position:absolute;top:64px;right:0;padding:4px;background:var(--glass);border:1px solid var(--line);border-radius:12px}
+ #times button{min-height:32px}#times+.divider{display:none}
+ #options{top:calc(var(--top) + 114px);max-height:calc(100dvh - var(--top) - var(--bottom) - 178px)}
+ #quick button:nth-child(4){display:none}nav .icon{width:28px}#all{padding-inline:6px}
+ #locations{max-height:calc(100dvh - 220px)}
+}
+@media(max-width:390px){#quick button:nth-child(3){display:none}.brand{padding-inline:9px}h1{font-size:14px}}
+@media(max-height:510px){
+ :root{--top:8px;--bottom:8px;--x:10px}#tip{display:none}
+ .brand{padding-block:4px}#tools,nav{padding:3px}#times svg{display:none}
+ #options,#locations{top:59px;bottom:59px;max-height:none}
+ #joystick{bottom:64px;width:91px;height:91px}
+}
+@media(max-width:540px) and (max-height:510px){#times{top:60px}#locations,#options{top:110px}}
+
+#load .invite{margin:0 auto 16px;font-size:14px;line-height:1.75;color:#d8e5de}
+#load a,#options a{color:var(--accent);text-underline-offset:.2em}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="gate" viewBox="0 0 44 44"><path d="M2 34h40M5 31V16l17-5 17 5v15M2 15l20-7 20 7M11 31V19l11-3 11 3v12M17 31V21h10v10M22 22v9M7 38h30"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="rise" viewBox="0 0 24 24"><path d="M3 18h18M7 21h10M7 15a5 5 0 0 1 10 0M3 14h1m16 0h1M5 8l1.5 1.5m11 0L19 8M12 7V2m-2.5 2.5L12 2l2.5 2.5"/></symbol>
+<symbol id="set" viewBox="0 0 24 24"><path d="M3 18h18M7 21h10M7 15a5 5 0 0 1 10 0M3 14h1m16 0h1M5 8l1.5 1.5m11 0L19 8M12 2v5m-2.5-2.5L12 7l2.5-2.5"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="13.7" cy="3.8" r="2"/><path d="m5 13 1-4 5-2 4 5 4 1M11 8l-1 6 5 3 1 5M10 14l-2 5-4 2"/></symbol>
+<symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="screen" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M8 20H4v-4m12 4h4v-4"/></symbol>
+</defs></svg>
+<main id="ui">
+<header>
+ <a class="brand glass" id="photoView" href="https://github.com/caix42088-spec/renqiu-no1-south-campus" title="打开 GitHub 项目，补充校园资料或指出偏差" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#gate"/></svg><div><h1>任丘一中 · 南校区</h1><div id="here" aria-live="polite">校园外景</div></div></a>
+ <div class="row glass" id="tools">
+  <div class="row" id="times" role="group" aria-label="日照预设">
+   <button><svg><use href="#rise"/></svg>清晨</button><button aria-pressed="true"><svg><use href="#sun"/></svg>午后</button><button><svg><use href="#set"/></svg>落日</button>
+  </div>
+  <span class="divider"></span>
+  <button id="walk" title="第一人称漫步（F）" aria-label="第一人称漫步" aria-pressed="false"><svg><use href="#person"/></svg><span class="wide">漫步</span></button>
+  <button class="icon" id="settings" aria-expanded="false" aria-controls="options" aria-label="光影与显示设置" title="光影与显示设置"><svg><use href="#tune"/></svg></button>
+  <button class="icon" id="hide" title="隐藏界面（H）" aria-label="隐藏界面"><svg><use href="#screen"/></svg></button>
+ </div>
+</header>
+<aside class="panel glass" id="options" hidden>
+ <div class="row"><h2>日照与画面</h2><button class="icon" aria-label="关闭设置" data-close><svg><use href="#close"/></svg></button></div>
+ <label for="hour">日照方向 <output id="lbl"></output></label><input id="hour" type="range" min="-83" max="83" value="53" aria-label="太阳方位">
+ <label for="hgt">太阳高度 <output id="ang"></output></label><input id="hgt" type="range" min="12" max="80" value="52">
+ <label for="soft">阴影柔度 <output id="softness"></output></label><input id="soft" type="range" min="0" max="32" value="10" title="以太阳视直径控制 PCSS 半影">
+ <label for="exposure">曝光补偿 <output id="ev"></output></label><input id="exposure" type="range" min="-10" max="10" value="0">
+ <label class="rule">画质<select id="quality"><option value="0">流畅</option><option value="1" selected>均衡</option><option value="2">精细</option></select></label>
+ <label>校外街区与投影<input id="context" type="checkbox" checked></label>
+ <label>近处水面反射<input id="reflect" type="checkbox" checked></label>
+ <p class="note rule" id="help">左键旋转，右键平移，滚轮缩放。<br>按 F 切换漫步，W A S D 移动，按住 Shift 加速。按 R 回到当前机位，H 隐藏界面，方向键切换机位。<br>欢迎<a target="_blank" rel="noopener noreferrer" href="https://github.com/caix42088-spec/renqiu-no1-south-campus/issues/new?template=01-reference.yml">补充校园资料</a>。点击左上角校名，反馈当前机位的偏差。</p>
+ <p class="note rule">机位、日照角度与地表磨损为复原示意。漫步仅供室外自由观察，未设置建筑碰撞。</p>
+</aside>
+<section class="panel glass" id="locations" hidden>
+ <div class="row"><h2>全部机位</h2><button class="icon" aria-label="关闭机位" data-close><svg><use href="#close"/></svg></button></div>
+ <div id="list"></div>
+</section>
+<div id="tip" class="glass" role="status"></div>
+<nav class="row glass" aria-label="选择机位">
+ <button class="icon" id="prev" title="上一机位（←）" aria-label="上一机位"><svg style="transform:rotate(180deg)"><use href="#next"/></svg></button>
+ <div class="row" id="quick"></div>
+ <span class="divider"></span><button id="all" aria-expanded="false" aria-controls="locations"><svg><use href="#grid"/></svg>全部</button>
+ <button class="icon" id="nextView" title="下一机位（→）" aria-label="下一机位"><svg><use href="#next"/></svg></button>
+</nav>
+</main>
+<button class="glass icon" id="restore" hidden aria-label="恢复界面" title="恢复界面（H）"><svg><use href="#screen"/></svg></button>
+<div id="joystick" hidden aria-label="拖动圆点移动视角"><svg viewBox="0 0 24 24"><path d="m10 3 2-2 2 2m-4 18 2 2 2-2M3 10l-2 2 2 2m18-4 2 2-2 2"/></svg><b></b></div>
+<div id="load"><div>
+ <svg aria-hidden="true"><use href="#gate"/></svg>
+ <h2>任丘一中 · 南校区</h2>
+ <p class="invite">还记得当年的南校区吗？欢迎<a href="https://github.com/caix42088-spec/renqiu-no1-south-campus/issues/new?template=01-reference.yml" target="_blank" rel="noopener noreferrer">分享旧照片或校园记忆</a>，帮我们校正外景，制作内景。</p>
+ <progress max="100" value="5" aria-label="载入进度"></progress>
+ <p id="msg" role="status">正在载入离线校园…</p><button id="retry" hidden>重新载入</button>
+ <noscript>请使用启用 JavaScript 和 WebGL 2 的现代浏览器打开。</noscript>
+</div></div>
+<!-- 这里由离线打包.cjs 嵌入模型、贴图、许可与浏览程序 -->
+<!-- RQ_EMBED -->
+</body></html>

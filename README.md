@@ -10,6 +10,20 @@
 
 ![三维复原渲染，从林荫校道望向礼堂和钟面](images/avenue.jpg)
 
+## 下载与浏览
+
+在 [v1.0.0 发布页](https://github.com/caix42088-spec/renqiu-no1-south-campus/releases/tag/v1.0.0) 中按用途选一份即可。第一次看推荐直接下载离线漫步版。
+
+| 想做什么 | 文件 | 使用方法 |
+| --- | --- | --- |
+| 在校园里走一走 | [离线三维漫步 · HTML](https://github.com/caix42088-spec/renqiu-no1-south-campus/releases/download/v1.0.0/rqyz-walk.html) · 147 MB | 保存到电脑，用支持 WebGL 2 的新版浏览器打开。初次展开模型和计算树影需要一点时间。 |
+| 调整楼体、改材质或重新渲染 | [完整外景 · Blender](https://github.com/caix42088-spec/renqiu-no1-south-campus/releases/download/v1.0.0/rqyz-south-campus.blend) · 749 MB | 使用 Blender 5.3.0 制作。贴图已内嵌，打开后先进入实体视图，渲染请用 Cycles。 |
+| 导入其他三维软件 | [空间模型 · GLB](https://github.com/caix42088-spec/renqiu-no1-south-campus/releases/download/v1.0.0/rqyz-south-campus.glb) · 164 MB | 已简化植被、路缘碎料和远景建筑，适合核对空间关系。 |
+
+漫步版里可以拖动鼠标转头，按 **W A S D** 行走，按 **F** 切换漫步和环视，按 **R** 回到当前机位。点击“全部”可在 60 个机位间跳转，也能切换清晨、午后和落日。**发现哪里不对，可以点左上角的校名**，反馈链接会带上当前机位编号。
+
+仓库也保留了一份[无损压缩的空间模型](model/)和[浏览器源码与生成方法](viewer/)。下载完整 Blender 文件请使用上面的专门链接。需要核对文件时可下载 [SHA-256 校验清单](https://github.com/caix42088-spec/renqiu-no1-south-campus/releases/download/v1.0.0/SHA256SUMS.txt)。
+
 ## 最想请大家帮忙辨认的地方
 
 | 位置 | 哪些细节最有帮助 |
@@ -42,4 +56,6 @@
 楼体背面、部分门窗、道路高差和远处街区含有推测。为了表现光线和材质，场景加入了随季节变化的树叶、磨损和浅水，不能据此判断某一天的校园状态。后续会把不同年份的改动分开记录。
 
 原始照片和航拍视频只用于本地比对。仓库中的渲染图来自本项目，公开征集的素材默认只用于建模参考，重新发布原件前会另行征求提供者意见。
+
+模型采用的通用材质、实时渲染组件和参考项目见[素材与致谢](SOURCES.md)。
 
