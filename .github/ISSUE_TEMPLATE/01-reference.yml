@@ -1,0 +1,47 @@
+name: 分享照片或校园记忆
+description: 一张旧照、一段回忆或一个公开链接都可以。欢迎补充不同年份的样子。
+title: "[资料] 地点 · 大约年份"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        谢谢你帮忙还原任丘一中南校区。这里的文字和附件所有人都能看到，写不准的地方可以标「大概」。
+        请只分享自己有权公开的资料，提前遮住人脸、校牌、姓名和其他个人信息。无需为此专程入校拍摄。
+  - type: input
+    id: place
+    attributes:
+      label: 你记得的是哪里？
+      placeholder: 例如教学楼中庭、操场主席台或高三食堂
+    validations:
+      required: true
+  - type: input
+    id: year
+    attributes:
+      label: 大约是哪一年？
+      description: 可以填时间段或大致时期，不确定就留空。
+      placeholder: 例如 2018 年秋、校门改造之前
+  - type: textarea
+    id: detail
+    attributes:
+      label: 你看到或记得什么？
+      description: 可以说说站在哪里、面朝哪边、附近有什么、墙面和地面是什么颜色。有照片可以直接拖进来，也可以只写文字。
+      placeholder: 比如从中庭一楼往上看，能看到几层回廊？栏杆是玻璃还是金属？哪些细节后来变过？
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: 资料来源
+      options:
+        - 亲历或回忆
+        - 自己拍摄的照片或视频
+        - 已获授权公开分享的资料
+        - 公开网页链接
+    validations:
+      required: true
+  - type: textarea
+    id: credits
+    attributes:
+      label: 来源链接、署名或使用范围
+      description: 他人作品请优先给原发布页。默认只按建模参考处理，仓库不会自动收录你上传的原图。
+

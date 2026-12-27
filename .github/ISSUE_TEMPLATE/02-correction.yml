@@ -1,0 +1,30 @@
+name: 指出模型里需要修改的地方
+description: 告诉我们哪里和你印象中的校园有出入。
+title: "[纠错] 地点 · 要修改的细节"
+body:
+  - type: input
+    id: view
+    attributes:
+      label: 位置或画面
+      description: 写楼名、附近的地标或三维浏览器左上角的机位编号都可以。
+      placeholder: 例如 27 号机位，主席台左侧
+    validations:
+      required: true
+  - type: input
+    id: year
+    attributes:
+      label: 你见到它的大致年份
+      placeholder: 不确定可以留空
+  - type: textarea
+    id: change
+    attributes:
+      label: 模型里是什么样？你记得是什么样？
+      description: 尺寸比例、门窗、颜色、材质和前后变化都可以提，也欢迎圈出渲染图上的位置。请区分确定的细节和推测。
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: 补充依据（可选）
+      description: 可以给公开链接或自己有权公开的照片。这里的附件公开可见，请先去掉人脸、姓名等个人信息。
+
